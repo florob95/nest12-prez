@@ -1,0 +1,27 @@
+### Liste (réponse filtrée par le schéma Zod de sortie)
+GET http://localhost:3000/dogs?limit=5
+
+### Param converti en number par Zod
+GET http://localhost:3000/dogs/1
+
+### 400 : id invalide
+GET http://localhost:3000/dogs/abc
+
+### Route masquée par :id → 400 + warning au boot (routeConflictPolicy)
+### Activer routeResolutionStrategy: 'specificity' dans main.ts pour la corriger
+GET http://localhost:3000/dogs/oldest
+
+### 404 avec errorCode (nouveauté Nest 12)
+GET http://localhost:3000/dogs/99
+
+### Création valide
+POST http://localhost:3000/dogs
+Content-Type: application/json
+
+{ "name": "Félix", "age": 2 }
+
+### 400 : body invalide
+POST http://localhost:3000/dogs
+Content-Type: application/json
+
+{ "name": "", "age": "old" }

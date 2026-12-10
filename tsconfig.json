@@ -1,0 +1,26 @@
+// TypeScript 6 (obligatoire avec Nest 12) change plusieurs défauts :
+// on écrit donc explicitement module, target, strict, rootDir et types.
+{
+  "compilerOptions": {
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "resolvePackageJsonExports": true,
+    "esModuleInterop": true,
+    "isolatedModules": true,
+    "declaration": true,
+    "removeComments": true,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "allowSyntheticDefaultImports": true,
+    "target": "ES2023",
+    "sourceMap": true,
+    "outDir": "./dist",
+    "rootDir": ".",
+    "incremental": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "strictPropertyInitialization": false,
+    // TS 6 : "types" vaut [] par défaut, sans cette ligne plus de globals Node ni Vitest
+    "types": ["vitest/globals", "node"]
+  }
+}

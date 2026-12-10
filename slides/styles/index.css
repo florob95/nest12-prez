@@ -1,0 +1,128 @@
+:root {
+  --nest-bg: #040458;
+  --nest-bg-soft: #0b0b72;
+  --nest-red: #e0234e;
+  --nest-white: #ffffff;
+  --slidev-theme-primary: #e0234e;
+  --slidev-code-background: #02022f;
+  --slidev-code-radius: 8px;
+}
+
+.slidev-layout,
+.slidev-page {
+  background: var(--nest-bg) !important;
+  color: var(--nest-white) !important;
+}
+
+.slidev-layout h1 {
+  color: var(--nest-white);
+  font-weight: 700;
+}
+
+.slidev-layout h1::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin-top: 0.5rem;
+  background: var(--nest-red);
+  border-radius: 2px;
+}
+
+.slidev-layout.cover h1::after,
+.slidev-layout.center h1::after,
+.slidev-layout.section h1::after {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.slidev-layout h2,
+.slidev-layout h3 {
+  color: var(--nest-white);
+  opacity: 0.9;
+}
+
+.slidev-layout strong,
+.slidev-layout a,
+.red {
+  color: var(--nest-red);
+}
+
+.slidev-layout a {
+  border-bottom: 1px dashed var(--nest-red);
+}
+
+.slidev-layout ul li::marker {
+  color: var(--nest-red);
+}
+
+.slidev-layout :not(pre) > code {
+  background: var(--nest-bg-soft);
+  color: #ffd2dc;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+.slidev-code-wrapper,
+.slidev-layout pre,
+.slidev-layout pre.shiki,
+.slidev-code {
+  background: var(--slidev-code-background) !important;
+  border-radius: var(--slidev-code-radius);
+}
+
+.slidev-layout blockquote {
+  border-left: 4px solid var(--nest-red);
+  background: var(--nest-bg-soft);
+  color: var(--nest-white);
+  padding: 0.6rem 1rem;
+  border-radius: 0 6px 6px 0;
+}
+
+.slidev-layout table th {
+  color: var(--nest-red);
+  border-bottom: 2px solid var(--nest-red);
+}
+
+.slidev-layout table td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--nest-red);
+  color: var(--nest-red);
+  font-size: 0.8em;
+  font-weight: 600;
+}
+
+.card {
+  background: var(--nest-bg-soft);
+  border-top: 3px solid var(--nest-red);
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+}
+
+.big {
+  font-size: 4rem;
+  font-weight: 800;
+  color: var(--nest-red);
+  line-height: 1;
+}
+
+.muted {
+  opacity: 0.7;
+}
+
+/* Shiki (thème dual) force son propre fond : on le remplace */
+html.dark .slidev-layout .slidev-code-wrapper,
+html.dark .slidev-layout pre.shiki,
+html.dark .slidev-layout pre.shiki span {
+  --shiki-dark-bg: #02022f !important;
+}
+html.dark .slidev-layout .slidev-code-wrapper,
+html.dark .slidev-layout pre.shiki {
+  background-color: #02022f !important;
+}
